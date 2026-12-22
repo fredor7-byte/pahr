@@ -16,7 +16,7 @@ export const customerSchema = z.object({
 });
 
 export const checkoutSchema = customerSchema.extend({
-  payment_method: z.enum(["pago_movil", "zelle", "binance"]),
+  payment_method: z.enum(["zelle", "binance"]),
   notes: z.string().optional(),
 });
 

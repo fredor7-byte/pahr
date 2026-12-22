@@ -19,12 +19,17 @@ export const ORDER_STATUSES = {
 export type OrderStatus = keyof typeof ORDER_STATUSES;
 
 export const PAYMENT_METHODS = {
-  pago_movil: { label: "Pago Móvil", currency: "VES" },
-  zelle: { label: "Zelle", currency: "USD" },
-  binance: { label: "Binance Pay", currency: "USD" },
+  // pago_movil se mantiene para mostrar pedidos históricos, pero no acepta pedidos nuevos
+  pago_movil: { label: "Pago Móvil", currency: "VES", enabled: false },
+  zelle: { label: "Zelle", currency: "USD", enabled: true },
+  binance: { label: "Binance Pay", currency: "USD", enabled: true },
 } as const;
 
 export type PaymentMethod = keyof typeof PAYMENT_METHODS;
+
+export type EnabledPaymentMethod = {
+  [K in PaymentMethod]: (typeof PAYMENT_METHODS)[K]["enabled"] extends true ? K : never;
+}[PaymentMethod];
 
 export const CARRIERS = [
   "MRW",

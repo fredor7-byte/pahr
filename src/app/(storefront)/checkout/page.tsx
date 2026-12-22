@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCartStore } from "@/stores/cart-store";
 import { useExchangeRate } from "@/hooks/use-exchange-rate";
 import { formatUSD, formatBs, convertToBs } from "@/lib/utils";
-import { VENEZUELAN_STATES, type PaymentMethod } from "@/lib/constants";
+import { VENEZUELAN_STATES, type EnabledPaymentMethod } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -42,7 +42,7 @@ export default function CheckoutPage() {
   const [notes, setNotes] = useState("");
 
   // Payment
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | "">("");
+  const [paymentMethod, setPaymentMethod] = useState<EnabledPaymentMethod | "">("");
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [refNumber, setRefNumber] = useState("");
   const [declaredAmount, setDeclaredAmount] = useState(0);

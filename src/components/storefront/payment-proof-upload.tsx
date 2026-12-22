@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { Upload, X, FileImage } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import type { PaymentMethod } from "@/lib/constants";
+import { PAYMENT_METHODS, type PaymentMethod } from "@/lib/constants";
 
 interface PaymentProofUploadProps {
   paymentMethod: PaymentMethod;
@@ -27,7 +27,7 @@ export function PaymentProofUpload({
   const [fileName, setFileName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  const currency = paymentMethod === "zelle" ? "USD" : "Bs";
+  const currency = PAYMENT_METHODS[paymentMethod].currency === "VES" ? "Bs" : "USD";
 
   const handleFile = useCallback(
     (file: File) => {

@@ -1,12 +1,12 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { PAYMENT_METHODS, type PaymentMethod } from "@/lib/constants";
+import { PAYMENT_METHODS, type PaymentMethod, type EnabledPaymentMethod } from "@/lib/constants";
 import { Banknote, DollarSign, Bitcoin } from "lucide-react";
 
 interface PaymentMethodSelectorProps {
-  selected: PaymentMethod | "";
-  onSelect: (method: PaymentMethod) => void;
+  selected: EnabledPaymentMethod | "";
+  onSelect: (method: EnabledPaymentMethod) => void;
 }
 
 const icons: Record<PaymentMethod, React.ReactNode> = {
@@ -51,10 +51,13 @@ export function PaymentMethodSelector({
             <div key={key}>
               <button
                 type="button"
-                onClick={() => onSelect(key)}
+                disabled={!method.enabled}
+                onClick={() => method.enabled && onSelect(key as EnabledPaymentMethod)}
                 className={cn(
                   "w-full flex items-center gap-3 p-4 rounded-lg border-2 transition-all text-left",
-                  selected === key
+                  !method.enabled
+                    ? "border-charcoal-100 bg-charcoal-50 opacity-60 cursor-not-allowed"
+                    : selected === key
                     ? "border-gold-500 bg-amber-50"
                     : "border-charcoal-200 hover:border-charcoal-300"
                 )}
@@ -72,7 +75,9 @@ export function PaymentMethodSelector({
                     {method.label}
                   </p>
                   <p className="text-xs text-charcoal-500">
-                    {method.currency === "VES" ? "Bolívares" : "Dólares"}
+                    {!method.enabled
+                      ? "No disponible temporalmente"
+                      : { VES: "Bolívares", USD: "Dólares" }[method.currency]}
                   </p>
                 </div>
               </button>
