@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { formatUSD, formatBs, convertToBs } from "@/lib/utils";
+import { formatUSD } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag } from "lucide-react";
 import type { ProductWithDetails } from "@/types/product";
@@ -12,8 +12,7 @@ interface ProductDetailsProps {
   exchangeRate?: number;
 }
 
-export function ProductDetails({ product, exchangeRate = 86.5 }: ProductDetailsProps) {
-  const rate = exchangeRate;
+export function ProductDetails({ product }: ProductDetailsProps) {
   const addItem = useCartStore((state) => state.addItem);
 
   // Get unique colors and sizes
@@ -51,7 +50,6 @@ export function ProductDetails({ product, exchangeRate = 86.5 }: ProductDetailsP
   );
 
   const price = currentVariant?.price_override_usd ?? product.base_price_usd;
-  const priceInBs = convertToBs(price, rate);
 
   const metadata = product.metadata as Record<string, string> | null;
 
@@ -84,9 +82,6 @@ export function ProductDetails({ product, exchangeRate = 86.5 }: ProductDetailsP
             </>
           )}
         </div>
-        <p className="text-sm text-charcoal-500 mt-1">
-          {formatBs(priceInBs)} (Tasa: {rate} Bs/$)
-        </p>
       </div>
 
       {/* Description */}

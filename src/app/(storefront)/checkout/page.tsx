@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/stores/cart-store";
-import { useExchangeRate } from "@/hooks/use-exchange-rate";
-import { formatUSD, formatBs, convertToBs } from "@/lib/utils";
+import { formatUSD } from "@/lib/utils";
 import { VENEZUELAN_STATES, type EnabledPaymentMethod } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,9 +20,7 @@ type Step = "datos" | "pago" | "comprobante";
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, totalUSD, clearCart } = useCartStore();
-  const { rate } = useExchangeRate();
   const total = totalUSD();
-  const totalBs = convertToBs(total, rate);
 
   const [step, setStep] = useState<Step>("datos");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -275,9 +272,6 @@ export default function CheckoutPage() {
                 <p className="text-2xl font-heading font-bold text-charcoal-950">
                   {formatUSD(total)}
                 </p>
-                <p className="text-charcoal-500">
-                  {formatBs(totalBs)} (Tasa: {rate} Bs/$)
-                </p>
               </div>
 
               <PaymentMethodSelector
@@ -393,11 +387,6 @@ export default function CheckoutPage() {
               <span className="text-charcoal-500">Subtotal</span>
               <span>{formatUSD(total)}</span>
             </div>
-            <div className="flex justify-between text-sm text-charcoal-500">
-              <span>En bolívares</span>
-              <span>{formatBs(totalBs)}</span>
-            </div>
-            <div className="text-xs text-charcoal-400">Tasa: {rate} Bs/$</div>
             <div className="flex justify-between font-semibold text-lg pt-2 border-t border-charcoal-200">
               <span>Total</span>
               <span className="font-heading">{formatUSD(total)}</span>

@@ -1,8 +1,7 @@
 "use client";
 
 import { useCartStore } from "@/stores/cart-store";
-import { formatUSD, formatBs, convertToBs } from "@/lib/utils";
-import { useExchangeRate } from "@/hooks/use-exchange-rate";
+import { formatUSD } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import Link from "next/link";
@@ -11,9 +10,7 @@ import Image from "next/image";
 export default function CarritoPage() {
   const { items, removeItem, updateQuantity, clearCart, totalUSD } =
     useCartStore();
-  const { rate } = useExchangeRate();
   const total = totalUSD();
-  const totalBs = convertToBs(total, rate);
 
   if (items.length === 0) {
     return (
@@ -139,13 +136,6 @@ export default function CarritoPage() {
             <div className="flex justify-between">
               <span className="text-charcoal-500">Subtotal</span>
               <span>{formatUSD(total)}</span>
-            </div>
-            <div className="flex justify-between text-charcoal-500">
-              <span>En bolívares</span>
-              <span>{formatBs(totalBs)}</span>
-            </div>
-            <div className="text-xs text-charcoal-400">
-              Tasa: {rate} Bs/$
             </div>
           </div>
           <div className="border-t border-charcoal-200 mt-4 pt-4">

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
-import { formatUSD, formatBs, convertToBs } from "@/lib/utils";
+import { formatUSD } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag } from "lucide-react";
 import type { ProductWithDetails } from "@/types/product";
@@ -13,8 +13,7 @@ interface ProductViewProps {
   exchangeRate?: number;
 }
 
-export function ProductView({ product, exchangeRate = 86.5 }: ProductViewProps) {
-  const rate = exchangeRate;
+export function ProductView({ product }: ProductViewProps) {
   const addItem = useCartStore((state) => state.addItem);
 
   // Unique colors and sizes
@@ -68,7 +67,6 @@ export function ProductView({ product, exchangeRate = 86.5 }: ProductViewProps) 
   );
 
   const price = currentVariant?.price_override_usd ?? product.base_price_usd;
-  const priceInBs = convertToBs(price, rate);
   const metadata = product.metadata as Record<string, string> | null;
   const hasDiscount =
     product.compare_at_price_usd != null && product.compare_at_price_usd > price;
@@ -156,9 +154,6 @@ export function ProductView({ product, exchangeRate = 86.5 }: ProductViewProps) 
               </>
             )}
           </div>
-          <p className="text-sm text-charcoal-500 mt-1">
-            {formatBs(priceInBs)} (Tasa: {rate} Bs/$)
-          </p>
         </div>
 
         {/* Description */}
